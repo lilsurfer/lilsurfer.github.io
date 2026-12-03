@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Kids Drum Tab by Roar | Songsterr</title>
+  <meta
+    name="description"
+    content="Interactive Songsterr-style drum tab and percussion sheet music player for Christmas Kids by Roar (152 BPM, 4/4, 82 bars). Built for drummers with synced Web Audio synthesis, speed trainer, section looping, and live 5-piece kit visualizer."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1E23'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%230095FF'/%3E%3Cpath d='M23 21l20 11-20 11V21z' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Dark Songsterr Header -->
+  <header class="sg-header" id="sg-header">
+    <div class="sg-header-inner">
+      <a href="#top" class="sg-brand" id="brand-logo" aria-label="Songsterr Christmas Kids Drums Home">
+        <span class="sg-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect x="0" y="0" width="32" height="32" rx="8" fill="#0095FF" />
+            <path d="M10 9.5L23.5 16L10 22.5V9.5Z" fill="#FFFFFF" />
+            <rect x="6.5" y="10" width="2.2" height="12" rx="1.1" fill="#FFFFFF" opacity="0.85" />
+          </svg>
+        </span>
+        <span class="sg-brand-text">Songsterr</span>
+        <span class="sg-brand-tag">Christmas Kids · Drums</span>
+      </a>
+
+      <!-- Cheeky Single-Song Search -->
+      <div class="sg-search-wrap" id="search-wrap">
+        <label for="tab-search-input" class="sr-only">Search tabs</label>
+        <div class="sg-search-box">
+          <svg class="sg-search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12.9 14.32a8 8 0 1 1 1.41-1.41l4.39 4.38-1.41 1.42-4.39-4.39zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"
+            />
+          </svg>
+          <input
+            id="tab-search-input"
+            class="sg-search-input"
+            type="search"
+            placeholder="Search tabs (spoiler: there's only one)..."
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear-btn" class="sg-search-clear hidden" aria-label="Clear search">
+            ✕
+          </button>
+        </div>
+        <div id="search-dropdown" class="sg-search-dropdown hidden" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <!-- Header Actions -->
+      <nav class="sg-header-nav" aria-label="Quick actions">
+        <button type="button" class="sg-nav-btn" id="hdr-drum-key-btn" title="Drum Notation Key (K)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm1 4h-2v6l5 3 1-1.7-4-2.3V7z" />
+          </svg>
+          <span>Drum Key</span>
+        </button>
+        <button type="button" class="sg-nav-btn" id="hdr-shortcuts-btn" title="Keyboard Shortcuts (?)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm1 3v2h2V9H5zm3 0v2h2V9H8zm3 0v2h2V9h-2zm3 0v2h2V9h-2zm3 0v2h2V9h-2zm-10 4v2h10v-2H7z" />
+          </svg>
+          <span>Shortcuts</span>
+        </button>
+        <button type="button" class="sg-nav-btn" id="hdr-print-btn" title="Print Drum Sheet">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M6 3h12v4H6V3zm12 6H6a3 3 0 0 0-3 3v5h4v4h10v-4h4v-5a3 3 0 0 0-3-3zm-3 10H9v-5h6v5zm3-6a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button type="button" class="sg-nav-btn" id="hdr-theme-btn" title="Toggle Light/Dark Mode (D)">
+          <span id="hdr-theme-icon" aria-hidden="true">🌙</span>
+          <span id="hdr-theme-label">Dark</span>
+        </button>
+        <span class="sg-free-badge" title="No paywall — loop, speed trainer, metronome & mixer included">
+          Free · All Features Unlocked
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sg-main" id="top">
+    <!-- Song Header Banner -->
+    <section class="song-banner" aria-label="Song metadata and controls">
+      <div class="song-banner-inner">
+        <div class="song-title-row">
+          <div class="song-identity">
+            <div class="song-breadcrumb">
+              <span class="artist-name">Roar</span>
+              <span class="crumb-sep">·</span>
+              <span class="album-name">I Can't Handle Change (2010)</span>
+            </div>
+            <h1 class="song-heading">Christmas Kids Drum Tab</h1>
+          </div>
+
+          <div class="song-meta-cluster">
+            <button
+              type="button"
+              class="track-selector-pill"
+              id="track-selector-pill"
+              title="Open Track Mixer (T)"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="track-icon" aria-hidden="true">🥁</span>
+              <span class="track-text">
+                <strong>Drums</strong> — Owen Richard Evans
+              </span>
+              <span class="track-caret" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="meta-pills" aria-label="Song specifications">
+              <span class="meta-pill" id="meta-bpm-pill">♩ = 152 BPM</span>
+              <span class="meta-pill">4/4</span>
+              <span class="meta-pill">Key: D Major</span>
+              <span class="meta-pill">82 Bars · 2:09</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Jump Pills -->
+        <div class="section-pills-row" id="section-pills" role="navigation" aria-label="Song sections"></div>
+
+        <!-- Score Options Toolbar -->
+        <div class="score-toolbar" role="toolbar" aria-label="Notation view options">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Notation</span>
+            <div class="segmented-control" id="notation-mode-group" role="group" aria-label="Notation Mode">
+              <button type="button" class="seg-btn active" data-view="staff" id="view-staff-btn">Staff</button>
+              <button type="button" class="seg-btn" data-view="tab" id="view-tab-btn">Drum Tab</button>
+              <button type="button" class="seg-btn" data-view="both" id="view-both-btn">Both</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <button type="button" class="tool-toggle-btn active" id="toggle-lyrics-btn" aria-pressed="true">
+              Lyrics
+            </button>
+            <button type="button" class="tool-toggle-btn" id="toggle-labels-btn" aria-pressed="false">
+              Note Labels
+            </button>
+            <button type="button" class="tool-toggle-btn" id="toggle-kit-btn" aria-pressed="false" title="Toggle Drum Kit Visualizer (V)">
+              Drum Kit
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">Zoom</span>
+            <div class="segmented-control" id="zoom-group" role="group" aria-label="Score Zoom">
+              <button type="button" class="seg-btn" data-zoom="0.8" id="zoom-80-btn">80%</button>
+              <button type="button" class="seg-btn active" data-zoom="1" id="zoom-100-btn">100%</button>
+              <button type="button" class="seg-btn" data-zoom="1.25" id="zoom-125-btn">125%</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Interactive 5-Piece Drum Kit Visualizer -->
+    <section id="drum-kit-panel" class="drum-kit-panel hidden" aria-label="Interactive drum kit visualizer"></section>
+
+    <!-- Score Sheet Paper -->
+    <section class="score-stage" aria-label="Interactive drum sheet music">
+      <div class="score-paper" id="score-paper">
+        <!-- Floating Count-In HUD -->
+        <div id="countin-hud" class="countin-hud hidden" aria-live="polite">
+          <span class="countin-label">Count-In</span>
+          <span id="countin-number" class="countin-number">1</span>
+        </div>
+
+        <div class="score-interaction-hint">
+          <span>Click any beat to jump · Drag or <kbd>Shift</kbd>+Click across bars to loop · Double-click a bar to loop 1 measure</span>
+        </div>
+
+        <div id="score-sheet" class="score-sheet"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Songsterr Player Dock -->
+  <aside class="player-dock" id="player-dock" aria-label="Audio playback controls">
+    <!-- Interactive Section Timeline Scrubber -->
+    <div class="timeline-scrubber-wrap" id="timeline-scrubber-wrap">
+      <div id="timeline-scrubber" class="timeline-scrubber" role="slider" aria-label="Song bar scrubber" aria-valuemin="1" aria-valuemax="82" aria-valuenow="1" tabindex="0">
+        <div id="timeline-sections" class="timeline-sections"></div>
+        <div id="timeline-loop-highlight" class="timeline-loop-highlight hidden"></div>
+        <div id="timeline-playhead" class="timeline-playhead"></div>
+      </div>
+      <div id="timeline-tooltip" class="timeline-tooltip hidden">Bar 1 · Intro</div>
+    </div>
+
+    <!-- Popovers anchored cleanly above dock -->
+    <div id="loop-popover" class="dock-popover hidden" role="dialog" aria-label="Loop settings">
+      <div class="popover-header">
+        <strong>Section / Bar Loop</strong>
+        <label class="switch-row">
+          <input type="checkbox" id="loop-enable-checkbox" />
+          <span>Active</span>
+        </label>
+      </div>
+      <div class="popover-grid-2">
+        <div class="stepper-field">
+          <label for="loop-start-input">Start Bar</label>
+          <div class="stepper-controls">
+            <button type="button" id="loop-start-dec" aria-label="Decrease start bar">−</button>
+            <input type="number" id="loop-start-input" min="1" max="82" value="1" />
+            <button type="button" id="loop-start-inc" aria-label="Increase start bar">+</button>
+          </div>
+        </div>
+        <div class="stepper-field">
+          <label for="loop-end-input">End Bar</label>
+          <div class="stepper-controls">
+            <button type="button" id="loop-end-dec" aria-label="Decrease end bar">−</button>
+            <input type="number" id="loop-end-input" min="1" max="82" value="82" />
+            <button type="button" id="loop-end-inc" aria-label="Increase end bar">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="popover-actions">
+        <button type="button" class="pop-btn primary" id="loop-current-section-btn">Loop Current Section</button>
+        <button type="button" class="pop-btn" id="loop-clear-btn">Clear</button>
+      </div>
+    </div>
+
+    <div id="speed-popover" class="dock-popover hidden" role="dialog" aria-label="Playback speed and speed trainer">
+      <div class="popover-header">
+        <strong>Playback Speed</strong>
+        <span id="speed-popover-readout" class="popover-readout">100% · 152 BPM</span>
+      </div>
+      <input type="range" id="speed-slider" min="25" max="150" step="5" value="100" class="dock-range" />
+      <div class="speed-presets">
+        <button type="button" class="preset-chip" data-speed="50">50%</button>
+        <button type="button" class="preset-chip" data-speed="75">75%</button>
+        <button type="button" class="preset-chip" data-speed="85">85%</button>
+        <button type="button" class="preset-chip active" data-speed="100">100%</button>
+        <button type="button" class="preset-chip" data-speed="120">120%</button>
+      </div>
+      <div class="popover-divider"></div>
+      <div class="trainer-block">
+        <label class="switch-row">
+          <input type="checkbox" id="speed-trainer-checkbox" />
+          <span><strong>Auto-Ramp Speed Trainer</strong> (while looping)</span>
+        </label>
+        <div class="trainer-options">
+          <span>Step:</span>
+          <select id="trainer-step-select" aria-label="Speed trainer increment">
+            <option value="5">+5%</option>
+            <option value="10">+10%</option>
+          </select>
+          <span>Every:</span>
+          <select id="trainer-every-select" aria-label="Speed trainer loop interval">
+            <option value="1">1 loop</option>
+            <option value="2" selected>2 loops</option>
+            <option value="4">4 loops</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="mixer-popover" class="dock-popover mixer-popover hidden" role="dialog" aria-label="Track mixer and drum tone">
+      <div class="popover-header">
+        <strong>Track Mixer</strong>
+        <div class="mixer-quick-flags">
+          <button type="button" class="mini-flag-btn" id="mixer-mute-drums-btn" title="Mute Drums (M)">Mute</button>
+          <button type="button" class="mini-flag-btn" id="mixer-solo-drums-btn" title="Solo Drums (Alt+M)">Solo</button>
+        </div>
+      </div>
+      <div class="mixer-channels">
+        <div class="mixer-row">
+          <label for="mix-drums-slider">Drums (Kit)</label>
+          <input type="range" id="mix-drums-slider" min="0" max="100" value="90" class="dock-range" />
+          <span class="mix-val" id="mix-drums-val">90%</span>
+        </div>
+        <div class="mixer-row">
+          <label for="mix-guitar-slider">Guitar &amp; Keys</label>
+          <input type="range" id="mix-guitar-slider" min="0" max="100" value="45" class="dock-range" />
+          <span class="mix-val" id="mix-guitar-val">45%</span>
+        </div>
+        <div class="mixer-row">
+          <label for="mix-bass-slider">Bass Synth</label>
+          <input type="range" id="mix-bass-slider" min="0" max="100" value="55" class="dock-range" />
+          <span class="mix-val" id="mix-bass-val">55%</span>
+        </div>
+        <div class="mixer-row">
+          <label for="mix-metro-slider">Metronome</label>
+          <input type="range" id="mix-metro-slider" min="0" max="100" value="70" class="dock-range" />
+          <span class="mix-val" id="mix-metro-val">70%</span>
+        </div>
+      </div>
+      <div class="popover-divider"></div>
+      <div class="tone-preset-row">
+        <span class="toolbar-label">Kit Tone</span>
+        <div class="segmented-control compact" id="tone-preset-group">
+          <button type="button" class="seg-btn active" data-tone="lofi">Lo-Fi 2010</button>
+          <button type="button" class="seg-btn" data-tone="studio">Studio</button>
+          <button type="button" class="seg-btn" data-tone="tight">Dry Tight</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-popover" class="dock-popover hidden" role="dialog" aria-label="Player settings">
+      <div class="popover-header">
+        <strong>Player Settings</strong>
+      </div>
+      <div class="settings-list">
+        <label class="switch-row full">
+          <span>Auto-Scroll Follow Playhead</span>
+          <input type="checkbox" id="setting-autoscroll-checkbox" checked />
+        </label>
+        <label class="switch-row full">
+          <span>Dark Theme</span>
+          <input type="checkbox" id="setting-darkmode-checkbox" />
+        </label>
+        <button type="button" class="pop-btn full" id="setting-open-shortcuts-btn">Keyboard Shortcuts (?)</button>
+        <button type="button" class="pop-btn full" id="setting-print-btn">Print Drum Tab</button>
+      </div>
+    </div>
+
+    <!-- Main Dock Control Row -->
+    <div class="dock-controls-bar">
+      <!-- Left: Transport + Time + Bar + Beat Dots -->
+      <div class="dock-group dock-left">
+        <button type="button" class="dock-play-btn" id="play-pause-btn" aria-label="Play or Pause (Space)" title="Play / Pause (Space)">
+          <svg id="play-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <button type="button" class="dock-icon-btn" id="restart-btn" aria-label="Restart from bar 1 (Home)" title="Restart (Home)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+          </svg>
+        </button>
+
+        <div class="dock-telemetry">
+          <span class="time-readout" id="time-readout">0:00 / 2:09</span>
+          <span class="bar-readout" id="bar-readout">Bar 1 / 82</span>
+        </div>
+
+        <div class="beat-leds" id="beat-leds" aria-label="Beat indicator">
+          <span class="beat-dot active" data-beat="1"></span>
+          <span class="beat-dot" data-beat="2"></span>
+          <span class="beat-dot" data-beat="3"></span>
+          <span class="beat-dot" data-beat="4"></span>
+        </div>
+      </div>
+
+      <!-- Center: Loop, Speed, Metronome, Count-in -->
+      <div class="dock-group dock-center">
+        <button type="button" class="dock-pill-btn" id="loop-btn" title="Loop Bars (L)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+          </svg>
+          <span id="loop-btn-label">Loop</span>
+        </button>
+
+        <button type="button" class="dock-pill-btn" id="speed-btn" title="Speed & Trainer (S)">
+          <span id="speed-btn-label">100% · 152 BPM</span>
+        </button>
+
+        <button type="button" class="dock-pill-btn" id="metronome-btn" title="Metronome (N)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path fill="currentColor" d="M12 2L6 20h12L12 2zm0 5.5l2.8 9.5H9.2L12 7.5zm6.5-1.5l-4.2 5.4 1.3 1.1L19.8 7l-1.3-1z" />
+          </svg>
+          <span>Click</span>
+        </button>
+
+        <button type="button" class="dock-pill-btn" id="countin-btn" title="Count-In 1 Bar (C)" aria-pressed="false">
+          <span>Count-in</span>
+        </button>
+      </div>
+
+      <!-- Right: Mixer, Drum Key, Settings -->
+      <div class="dock-group dock-right">
+        <button type="button" class="dock-pill-btn" id="mixer-btn" title="Track Mixer (T)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+          </svg>
+          <span>Mixer</span>
+        </button>
+
+        <button type="button" class="dock-pill-btn" id="dock-drum-key-btn" title="Drum Notation Key (K)">
+          <span>Drum Key</span>
+        </button>
+
+        <button type="button" class="dock-icon-btn" id="settings-btn" title="Settings" aria-label="Open player settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M19.14 12.94a7.9 7.9 0 0 0 .06-.94 7.9 7.9 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.9 7.9 0 0 0-.06.94 7.9 7.9 0 0 0 .06.94L2.83 14.52a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Drum Notation Key Modal -->
+  <div id="drum-key-modal" class="sg-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drum-key-title">
+    <div class="sg-modal">
+      <div class="sg-modal-header">
+        <div>
+          <h2 id="drum-key-title">Drum Notation &amp; Tab Key</h2>
+          <p class="sg-modal-subtitle">Standard PAS percussion staff positions, Classic Tab symbols, and live sound preview</p>
+        </div>
+        <button type="button" class="sg-modal-close" id="close-drum-key-btn" aria-label="Close Drum Key">✕</button>
+      </div>
+      <div class="sg-modal-body">
+        <div id="drum-key-grid" class="drum-key-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="sg-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="sg-modal sg-modal-sm">
+      <div class="sg-modal-header">
+        <div>
+          <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+          <p class="sg-modal-subtitle">Songsterr-compatible practice controls</p>
+        </div>
+        <button type="button" class="sg-modal-close" id="close-shortcuts-btn" aria-label="Close Shortcuts">✕</button>
+      </div>
+      <div class="sg-modal-body">
+        <table class="shortcuts-table">
+          <tbody>
+            <tr><td><kbd>Space</kbd></td><td>Play / Pause</td></tr>
+            <tr><td><kbd>Home</kbd></td><td>Restart from Bar 1</td></tr>
+            <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / Next Measure</td></tr>
+            <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>Adjust Loop End Measure</td></tr>
+            <tr><td><kbd>L</kbd></td><td>Toggle Loop Mode</td></tr>
+            <tr><td><kbd>S</kbd></td><td>Open Speed &amp; Trainer</td></tr>
+            <tr><td><kbd>N</kbd></td><td>Toggle Metronome Click</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Toggle 1-Bar Count-In</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Mute / Unmute Drums</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>M</kbd></td><td>Solo Drums (Mute Backing)</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Open Track Mixer</td></tr>
+            <tr><td><kbd>K</kbd></td><td>Open Drum Notation Key</td></tr>
+            <tr><td><kbd>V</kbd></td><td>Toggle 5-Piece Drum Kit Visualizer</td></tr>
+            <tr><td><kbd>D</kbd></td><td>Toggle Light / Dark Theme</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Open Shortcuts Help</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

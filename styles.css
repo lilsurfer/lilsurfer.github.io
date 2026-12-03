@@ -1,0 +1,1927 @@
+/* =========================================================
+   Songsterr — Christmas Kids (Drums) Theme & Layout
+   Authentic Light Mode default + Clean Dark Mode
+   ========================================================= */
+
+:root {
+  --sg-blue: #0095ff;
+  --sg-blue-hover: #0080e0;
+  --sg-blue-soft: rgba(0, 149, 255, 0.12);
+  --sg-blue-glow: rgba(0, 149, 255, 0.25);
+  --sg-amber: #ff8c00;
+  --sg-amber-soft: rgba(255, 140, 0, 0.14);
+  --sg-green: #16a34a;
+
+  --sg-chrome-bg: #1b1e23;
+  --sg-chrome-elevated: #262a31;
+  --sg-chrome-border: #323741;
+  --sg-chrome-text: #f1f5f9;
+  --sg-chrome-muted: #94a3b8;
+
+  --bg-canvas: #f3f4f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-pill: #eef2f6;
+  --bg-pill-hover: #e2e8f0;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Notation ink colors */
+  --score-ink: #111827;
+  --score-staff-line: #94a3b8;
+  --score-barline: #475569;
+  --score-tab-line: #cbd5e1;
+  --score-lyric: #334155;
+  --score-chord: #0369a1;
+  --score-dynamic: #b45309;
+  --score-section-bg: #0f172a;
+  --score-section-text: #ffffff;
+  --score-paper-shadow: 0 2px 14px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  --kit-shell: #334155;
+  --kit-head: #f8fafc;
+  --kit-cymbal: #eab308;
+  --kit-cymbal-stroke: #a16207;
+  --kit-rug: #e2e8f0;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-h: 52px;
+  --dock-h: 68px;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #121417;
+  --bg-surface: #1b1e24;
+  --bg-subtle: #22262e;
+  --bg-pill: #262b34;
+  --bg-pill-hover: #303744;
+
+  --border-subtle: #2d333e;
+  --border-strong: #3e4654;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --score-ink: #e2e8f0;
+  --score-staff-line: #475569;
+  --score-barline: #64748b;
+  --score-tab-line: #334155;
+  --score-lyric: #cbd5e1;
+  --score-chord: #38bdf8;
+  --score-dynamic: #fbbf24;
+  --score-section-bg: #0095ff;
+  --score-section-text: #ffffff;
+  --score-paper-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+
+  --kit-shell: #475569;
+  --kit-head: #1e293b;
+  --kit-cymbal: #ca8a04;
+  --kit-cymbal-stroke: #facc15;
+  --kit-rug: #16191e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.45;
+  padding-top: var(--header-h);
+  padding-bottom: calc(var(--dock-h) + 28px);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* =========================================================
+   Top Dark Songsterr Header
+   ========================================================= */
+.sg-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  background: var(--sg-chrome-bg);
+  border-bottom: 1px solid var(--sg-chrome-border);
+  z-index: 90;
+  color: var(--sg-chrome-text);
+}
+
+.sg-header-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sg-brand-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sg-brand-text {
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+}
+
+.sg-brand-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(0, 149, 255, 0.16);
+  border: 1px solid rgba(0, 149, 255, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Search Box */
+.sg-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 400px;
+}
+
+.sg-search-box {
+  display: flex;
+  align-items: center;
+  background: var(--sg-chrome-elevated);
+  border: 1px solid var(--sg-chrome-border);
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 34px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sg-search-box:focus-within {
+  border-color: var(--sg-blue);
+  box-shadow: 0 0 0 2px rgba(0, 149, 255, 0.24);
+}
+
+.sg-search-icon {
+  color: var(--sg-chrome-muted);
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+
+.sg-search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.sg-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.sg-search-clear {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 2px 4px;
+}
+
+.sg-search-clear:hover {
+  color: #ffffff;
+}
+
+.sg-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+  z-index: 120;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  color: var(--text-primary);
+  transition: background-color 0.12s ease;
+}
+
+.search-result-item:hover {
+  background: var(--sg-blue-soft);
+}
+
+.search-result-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.search-result-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.search-result-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sg-blue);
+  background: var(--sg-blue-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.search-easter-egg {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-easter-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.search-easter-copy {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.search-easter-btn {
+  align-self: flex-start;
+  background: var(--sg-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-easter-btn:hover {
+  background: var(--sg-blue-hover);
+}
+
+/* Header Nav */
+.sg-header-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sg-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sg-nav-btn:hover {
+  background: var(--sg-chrome-elevated);
+  color: #ffffff;
+}
+
+.sg-free-badge {
+  margin-left: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.18);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Main Page & Song Header Banner
+   ========================================================= */
+.sg-main {
+  width: 100%;
+}
+
+.song-banner {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.song-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.song-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.song-breadcrumb {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.artist-name {
+  color: var(--sg-blue);
+  font-weight: 700;
+}
+
+.song-heading {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.song-meta-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-selector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.track-selector-pill:hover {
+  border-color: var(--sg-blue);
+  background: var(--sg-blue-soft);
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* Section Jump Pills */
+.section-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.section-pill:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.section-pill.active {
+  background: var(--sg-blue);
+  border-color: var(--sg-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 149, 255, 0.28);
+}
+
+.section-pill-bars {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  opacity: 0.8;
+}
+
+/* Score Options Toolbar */
+.score-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.segmented-control {
+  display: inline-flex;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: var(--bg-surface);
+  color: var(--sg-blue);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.segmented-control.compact .seg-btn {
+  padding: 4px 8px;
+  font-size: 0.74rem;
+}
+
+.tool-toggle-btn {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.tool-toggle-btn:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.tool-toggle-btn.active {
+  background: var(--sg-blue-soft);
+  border-color: rgba(0, 149, 255, 0.45);
+  color: var(--sg-blue);
+}
+
+/* =========================================================
+   Interactive 5-Piece Drum Kit Visualizer
+   ========================================================= */
+.drum-kit-panel {
+  max-width: 1200px;
+  margin: 14px auto 0;
+  padding: 12px 18px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--score-paper-shadow);
+}
+
+.kit-viz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.kit-viz-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.kit-viz-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sg-blue);
+}
+
+.kit-viz-hint {
+  font-weight: 500;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.kit-viz-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kit-last-hit-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--sg-blue);
+  background: var(--sg-blue-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.kit-articulation-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.kit-mini-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kit-mini-btn:hover {
+  border-color: var(--sg-blue);
+  color: var(--sg-blue);
+}
+
+.kit-svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.kit-rug {
+  fill: var(--kit-rug);
+  stroke: var(--border-subtle);
+  stroke-width: 1.5;
+}
+
+.kit-hardware-arm {
+  stroke: #64748b;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.kit-piece {
+  cursor: pointer;
+  outline: none;
+}
+
+.kit-piece:focus-visible circle {
+  stroke: var(--sg-blue);
+  stroke-width: 3;
+}
+
+.kit-drum-shell {
+  fill: var(--kit-shell);
+}
+
+.kit-drum-head {
+  fill: var(--kit-head);
+  stroke: #94a3b8;
+  stroke-width: 2;
+  transition: fill 0.06s ease;
+}
+
+.kit-kick-pedal {
+  fill: #475569;
+  stroke: #94a3b8;
+  stroke-width: 1.2;
+}
+
+.kit-cymbal-body {
+  fill: var(--kit-cymbal);
+  fill-opacity: 0.25;
+  stroke: var(--kit-cymbal-stroke);
+  stroke-width: 2;
+}
+
+.kit-cymbal-grooves {
+  fill: none;
+  stroke: var(--kit-cymbal-stroke);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+
+.kit-cymbal-bell {
+  fill: var(--kit-cymbal);
+  fill-opacity: 0.45;
+  stroke: var(--kit-cymbal-stroke);
+  stroke-width: 1.2;
+}
+
+.kit-cymbal-hole {
+  fill: var(--bg-surface);
+}
+
+.kit-perc-ring {
+  fill: #0d9488;
+  fill-opacity: 0.16;
+  stroke: #0d9488;
+  stroke-width: 2.2;
+}
+
+.kit-perc-jingle {
+  fill: #fbbf24;
+  stroke: #b45309;
+  stroke-width: 1;
+}
+
+.kit-piece-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.kit-piece-sub {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--text-muted);
+  pointer-events: none;
+}
+
+.kit-hit-ripple {
+  fill: none;
+  stroke: var(--sg-blue);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.kit-piece.hit-active .kit-drum-head {
+  fill: rgba(0, 149, 255, 0.35);
+  stroke: var(--sg-blue);
+}
+
+.kit-piece.hit-active .kit-cymbal-body {
+  fill-opacity: 0.6;
+  stroke: var(--sg-blue);
+}
+
+.kit-piece.hit-active .kit-perc-ring {
+  fill-opacity: 0.45;
+  stroke: var(--sg-blue);
+}
+
+.kit-piece.hit-active .kit-hit-ripple {
+  animation: kit-ripple-pop 160ms ease-out forwards;
+}
+
+@keyframes kit-ripple-pop {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+/* =========================================================
+   Score Stage & Sheet Paper
+   ========================================================= */
+.score-stage {
+  max-width: 1200px;
+  margin: 16px auto 0;
+  padding: 0 16px;
+}
+
+.score-paper {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--score-paper-shadow);
+  padding: 14px 16px 24px;
+  overflow-x: auto;
+}
+
+.score-interaction-hint {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.score-interaction-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-strong);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.score-sheet {
+  width: 100%;
+  min-height: 420px;
+  user-select: none;
+}
+
+.score-svg {
+  display: block;
+}
+
+/* Floating Count-In HUD */
+.countin-hud {
+  position: fixed;
+  top: 80px;
+  right: 26px;
+  z-index: 80;
+  background: var(--sg-chrome-bg);
+  color: #ffffff;
+  border: 2px solid var(--sg-blue);
+  border-radius: 14px;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.countin-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.countin-number {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+/* =========================================================
+   SVG Notation Engraving Styles
+   ========================================================= */
+.staff-line {
+  stroke: var(--score-staff-line);
+  stroke-width: 1.05;
+}
+
+.barline {
+  stroke: var(--score-barline);
+  stroke-width: 1.35;
+}
+
+.barline-thick {
+  stroke: var(--score-ink);
+  stroke-width: 3.4;
+}
+
+.clef-bar {
+  fill: var(--score-ink);
+}
+
+.time-sig-text {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--score-ink);
+}
+
+.tempo-mark ellipse {
+  fill: var(--score-ink);
+}
+
+.tempo-mark line {
+  stroke: var(--score-ink);
+}
+
+.tempo-mark-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--score-ink);
+}
+
+.measure-hitbox {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.measure-group:hover .measure-hitbox {
+  fill: rgba(0, 149, 255, 0.04);
+}
+
+.measure-num-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.section-badge-rect {
+  fill: var(--score-section-bg);
+}
+
+.section-badge-text {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--score-section-text);
+  letter-spacing: 0.01em;
+}
+
+.chord-label-text {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--score-chord);
+}
+
+.dynamic-label-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11.5px;
+  fill: var(--score-dynamic);
+}
+
+.lyric-label-text {
+  font-size: 10.5px;
+  font-weight: 500;
+  font-style: italic;
+  fill: var(--score-lyric);
+}
+
+.ledger-line {
+  stroke: var(--score-ink);
+  stroke-width: 1.15;
+}
+
+.notehead {
+  fill: var(--score-ink);
+}
+
+.notehead.ghost {
+  opacity: 0.68;
+}
+
+.x-head line {
+  stroke: var(--score-ink);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+}
+
+.cymbal-ring {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.1;
+}
+
+.open-hat-circle {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.35;
+}
+
+.notehead-diamond {
+  fill: var(--score-ink);
+}
+
+.notehead-diamond-open {
+  fill: var(--bg-surface);
+  stroke: var(--score-ink);
+  stroke-width: 1.5;
+}
+
+.note-stem {
+  stroke: var(--score-ink);
+  stroke-width: 1.35;
+}
+
+.note-beam {
+  stroke: var(--score-ink);
+  stroke-width: 3.1;
+  stroke-linecap: butt;
+}
+
+.note-flag {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.note-dot {
+  fill: var(--score-ink);
+}
+
+.accent-mark {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ghost-paren {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.grace-notehead {
+  fill: var(--score-ink);
+}
+
+.grace-stem {
+  stroke: var(--score-ink);
+  stroke-width: 1.05;
+}
+
+.grace-slur {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1;
+}
+
+.music-rest {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.music-rest-eighth circle {
+  fill: var(--score-ink);
+}
+
+.music-rest-eighth path {
+  fill: none;
+  stroke: var(--score-ink);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+}
+
+.note-beginner-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  fill: var(--sg-blue);
+}
+
+/* Classic Drum Tab Grid */
+.tab-grid-line {
+  stroke: var(--score-tab-line);
+  stroke-width: 1;
+}
+
+.tab-row-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--text-muted);
+}
+
+.tab-cell-bg {
+  fill: var(--bg-surface);
+}
+
+.tab-hit-char {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--score-ink);
+}
+
+.tab-hit-char.accent {
+  fill: var(--sg-blue);
+}
+
+.tab-hit-char.ghost {
+  fill: var(--text-muted);
+  font-weight: 500;
+}
+
+.tab-rhythm-stem {
+  stroke: var(--score-barline);
+  stroke-width: 1.25;
+}
+
+.tab-rhythm-beam {
+  stroke: var(--score-barline);
+  stroke-width: 2.6;
+}
+
+/* Playhead & Loop Overlays */
+.active-measure-rect {
+  fill: rgba(0, 149, 255, 0.045);
+  stroke: rgba(0, 149, 255, 0.35);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.playhead-slot-highlight {
+  fill: rgba(0, 149, 255, 0.16);
+  pointer-events: none;
+}
+
+.playhead-cursor-line {
+  stroke: var(--sg-blue);
+  stroke-width: 2.3;
+  pointer-events: none;
+}
+
+.playhead-cursor-cap {
+  fill: var(--sg-blue);
+  pointer-events: none;
+}
+
+.loop-measure-band {
+  fill: var(--sg-amber-soft);
+  pointer-events: none;
+}
+
+.loop-bracket-line {
+  stroke: var(--sg-amber);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.loop-bracket-flag {
+  fill: var(--sg-amber);
+  pointer-events: none;
+}
+
+.loop-bracket-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Fixed Bottom Songsterr Player Dock
+   ========================================================= */
+.player-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--sg-chrome-bg);
+  border-top: 1px solid var(--sg-chrome-border);
+  color: var(--sg-chrome-text);
+  z-index: 95;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Interactive Section Timeline Scrubber */
+.timeline-scrubber-wrap {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  background: #111317;
+  cursor: pointer;
+}
+
+.timeline-scrubber {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.timeline-sections {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.timeline-sec-block {
+  height: 100%;
+  border-right: 1px solid rgba(15, 23, 42, 0.75);
+  opacity: 0.75;
+  transition: opacity 0.12s ease;
+}
+
+.timeline-scrubber-wrap:hover .timeline-sec-block {
+  opacity: 0.95;
+}
+
+.timeline-loop-highlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 140, 0, 0.35);
+  border-left: 2px solid var(--sg-amber);
+  border-right: 2px solid var(--sg-amber);
+  pointer-events: none;
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 8px var(--sg-blue);
+  transform: translateX(-1.5px);
+  pointer-events: none;
+}
+
+.timeline-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid var(--sg-chrome-border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Main Control Bar */
+.dock-controls-bar {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 54px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--sg-blue);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 149, 255, 0.42);
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.dock-play-btn:hover {
+  background: var(--sg-blue-hover);
+  transform: scale(1.04);
+}
+
+.dock-play-btn:active {
+  transform: scale(0.96);
+}
+
+.dock-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--sg-chrome-border);
+  background: var(--sg-chrome-elevated);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.dock-icon-btn:hover,
+.dock-icon-btn.active {
+  border-color: var(--sg-blue);
+  color: #ffffff;
+}
+
+.dock-telemetry {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  margin-left: 2px;
+}
+
+.time-readout {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bar-readout {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--sg-chrome-muted);
+}
+
+.beat-leds {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #14161a;
+  border: 1px solid var(--sg-chrome-border);
+}
+
+.beat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #334155;
+  transition: background-color 0.06s ease, transform 0.06s ease;
+}
+
+.beat-dot.active {
+  background: var(--sg-blue);
+  transform: scale(1.22);
+  box-shadow: 0 0 6px var(--sg-blue);
+}
+
+.beat-dot[data-beat='1'].active {
+  background: var(--sg-amber);
+  box-shadow: 0 0 6px var(--sg-amber);
+}
+
+.dock-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--sg-chrome-border);
+  background: var(--sg-chrome-elevated);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.13s ease;
+}
+
+.dock-pill-btn:hover {
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+.dock-pill-btn.active {
+  background: rgba(0, 149, 255, 0.2);
+  border-color: var(--sg-blue);
+  color: #ffffff;
+}
+
+.dock-pill-btn.loop-on {
+  background: rgba(255, 140, 0, 0.22);
+  border-color: var(--sg-amber);
+  color: #fed7aa;
+}
+
+/* =========================================================
+   Dock Popovers
+   ========================================================= */
+.dock-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(350px, calc(100vw - 24px));
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+  z-index: 110;
+}
+
+.mixer-popover {
+  left: auto;
+  right: 16px;
+  transform: none;
+}
+
+#settings-popover {
+  left: auto;
+  right: 16px;
+  transform: none;
+  width: min(290px, calc(100vw - 24px));
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.popover-readout {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sg-blue);
+}
+
+.popover-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stepper-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stepper-controls {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.stepper-controls button {
+  width: 28px;
+  border: none;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepper-controls button:hover {
+  background: var(--bg-pill-hover);
+}
+
+.stepper-controls input {
+  width: 100%;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 2px;
+}
+
+.popover-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pop-btn {
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pop-btn:hover {
+  background: var(--bg-pill-hover);
+}
+
+.pop-btn.primary {
+  flex: 1;
+  background: var(--sg-blue);
+  border-color: var(--sg-blue);
+  color: #ffffff;
+}
+
+.pop-btn.primary:hover {
+  background: var(--sg-blue-hover);
+}
+
+.pop-btn.full {
+  width: 100%;
+  text-align: center;
+}
+
+.dock-range {
+  width: 100%;
+  accent-color: var(--sg-blue);
+  cursor: pointer;
+}
+
+.speed-presets {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.preset-chip {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-chip.active {
+  background: var(--sg-blue);
+  border-color: var(--sg-blue);
+  color: #ffffff;
+}
+
+.popover-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 12px 0;
+}
+
+.switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.switch-row.full {
+  width: 100%;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.trainer-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.trainer-options select {
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 0.77rem;
+}
+
+.mixer-quick-flags {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-flag-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-flag-btn.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.mini-flag-btn.solo.active {
+  background: var(--sg-amber);
+  border-color: var(--sg-amber);
+  color: #ffffff;
+}
+
+.mixer-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mixer-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+}
+
+.mix-val {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.tone-preset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================================================
+   Modals (Drum Key & Shortcuts)
+   ========================================================= */
+.sg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(3px);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sg-modal {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+}
+
+.sg-modal-sm {
+  width: min(480px, 100%);
+}
+
+.sg-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sg-modal-header h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.sg-modal-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sg-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sg-modal-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+}
+
+.drum-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.drum-key-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+.drum-key-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drum-key-info strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.drum-key-info span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.drum-key-play-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--sg-blue);
+  background: var(--sg-blue-soft);
+  color: var(--sg-blue);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drum-key-play-btn:hover {
+  background: var(--sg-blue);
+  color: #ffffff;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.shortcuts-table td:first-child {
+  width: 44%;
+}
+
+.shortcuts-table kbd {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-strong);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+/* =========================================================
+   Responsive Layout
+   ========================================================= */
+@media (max-width: 900px) {
+  .sg-free-badge,
+  .sg-brand-tag {
+    display: none;
+  }
+
+  .sg-nav-btn span:not(#hdr-theme-icon) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .dock-controls-bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .beat-leds {
+    display: none;
+  }
+
+  .dock-pill-btn {
+    padding: 0 8px;
+    font-size: 0.75rem;
+    height: 31px;
+  }
+
+  .song-heading {
+    font-size: 1.28rem;
+  }
+
+  body {
+    padding-bottom: 112px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sg-search-wrap {
+    max-width: 190px;
+  }
+
+  .score-interaction-hint {
+    display: none;
+  }
+
+  .score-stage {
+    padding: 0 6px;
+  }
+
+  .score-paper {
+    padding: 10px 8px 18px;
+  }
+}
+
+/* =========================================================
+   Print Sheet Music Mode
+   ========================================================= */
+@media print {
+  body {
+    padding: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sg-header,
+  .player-dock,
+  .drum-kit-panel,
+  .score-toolbar,
+  .section-pills-row,
+  .score-interaction-hint,
+  .countin-hud,
+  .track-selector-pill,
+  .playhead-mover,
+  .playhead-slot-highlight,
+  .active-measure-rect {
+    display: none !important;
+  }
+
+  .song-banner {
+    border: none;
+  }
+
+  .score-stage {
+    margin: 0;
+    padding: 0;
+  }
+
+  .score-paper {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
